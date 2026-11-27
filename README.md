@@ -16,13 +16,13 @@ Platform configuration is readable and editable through `webdev.config`. Default
 
 ## Frontend preview
 
-The current implementation is a responsive React/TypeScript experience for selecting PDF, DOCX, and TXT files, entering natural-language questions, reviewing ranked snippets, and learning how extraction, chunking, embedding generation, and FAISS indexing fit together.
+The current implementation is a responsive React/TypeScript RAG assistant with document selection, a browser-local TXT passage preview, ranked source context, and an illustrative answer card. A workflow view explains LangGraph's classify → retrieve → generate → refine nodes and includes the supplied notebook's example tools and memory concepts.
 
-This is a frontend-only preview. Example snippets and scores are illustrative. TXT files can be read within the browser session for a basic keyword preview; PDF and DOCX are listed but require backend extraction. Real embeddings, cosine similarity, FAISS indexing, persistence, and cross-session access are not connected.
+This is a frontend-only preview. Answer text, snippets, match scores, and tool-route labels are illustrative; no model, vector index, or live tool calls are connected. TXT files can be read within the browser session for a basic keyword preview; PDF and DOCX require backend extraction. Persistence and cross-session file access are not connected.
 
 ### Run the frontend
 
-```sh
+```
 pnpm install --frozen-lockfile
 pnpm dev:static
 ```
@@ -31,7 +31,9 @@ The static Vite development server uses port 3000 by default. `pnpm check` runs 
 
 ### Frontend source
 
-- `client/src/pages/Home.tsx` — search, document-library, and pipeline views.
+The active `/` route renders the RAG assistant experience.
+
+- `client/src/pages/RagExperience.tsx` — RAG assistant, document-library, and workflow views.
 - `client/src/index.css` — responsive visual system.
 - `client/public/manus-routes.json` — declared website routes.
 - `app.config.ts` — project brand mark metadata.
