@@ -16,3 +16,19 @@ _site/
 # counterproductive to check this file into the repository.
 # Details at https://github.com/github/pages-gem/issues/768
 Gemfile.lock
+
+# Node and frontend build artifacts
+node_modules/
+.pnpm-store/
+dist/
+build/
+coverage/
+.next/
+.vite/
+.cache/
+.manus-logs/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
