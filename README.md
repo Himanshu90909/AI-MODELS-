@@ -16,9 +16,9 @@ Platform configuration is readable and editable through `webdev.config`. Default
 
 ## Frontend preview
 
-The current implementation is a responsive React/TypeScript RAG assistant with document selection, a browser-local TXT passage preview, ranked source context, and an illustrative answer card. A workflow view explains LangGraph's classify → retrieve → generate → refine nodes and includes the supplied notebook's example tools and memory concepts.
+The current implementation is a responsive React/TypeScript semantic-search frontend. Its initial screen follows the supplied warm, minimal assistant-home reference, with a centered prompt composer and shortcuts into the actual RAG, CrewAI, document-library, and workflow views. The existing RAG experience retains document selection, browser-local TXT passage matching, ranked source context, and an illustrative answer preview. The workflow view explains LangGraph's classify → retrieve → generate → refine nodes and the supplied notebook's example tools and memory concepts. A separate CrewAI reference presents the three sequential fraud-analysis agents and the attached `CrewAI_Project.ipynb` as a sample source.
 
-This is a frontend-only preview. Answer text, snippets, match scores, and tool-route labels are illustrative; no model, vector index, or live tool calls are connected. TXT files can be read within the browser session for a basic keyword preview; PDF and DOCX require backend extraction. Persistence and cross-session file access are not connected.
+This is a frontend-only preview. Answer text, snippets, match scores, workflow settings, and tool-route labels are illustrative; no model, vector index, CrewAI run, or live tool calls are connected, and no transaction CSV has been loaded. The CrewAI page shows expected outputs and a source-path mismatch to resolve, not fraud findings. TXT files can be read within the browser session for a basic keyword preview; PDF and DOCX require backend extraction. Persistence and cross-session file access are not connected.
 
 ### Run the frontend
 
@@ -31,9 +31,11 @@ The static Vite development server uses port 3000 by default. `pnpm check` runs 
 
 ### Frontend source
 
-The active `/` route renders the RAG assistant experience.
+The active `/` route renders the assistant home and the frontend views.
 
-- `client/src/pages/RagExperience.tsx` — RAG assistant, document-library, and workflow views.
+- `client/src/pages/AssistantHome.tsx` — screenshot-inspired home, local-preview composer, and real-view shortcuts.
+- `client/src/pages/RagExperience.tsx` — sample search passages, RAG assistant, navigation, and document library.
+- `client/src/pages/CrewAIView.tsx` — non-executing three-agent CrewAI notebook reference.
 - `client/src/index.css` — responsive visual system.
 - `client/public/manus-routes.json` — declared website routes.
 - `app.config.ts` — project brand mark metadata.

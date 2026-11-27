@@ -31,8 +31,10 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
+import AssistantHome from "./AssistantHome";
+import CrewAIView from "./CrewAIView";
 
-type Page = "assistant" | "documents" | "workflow";
+type Page = "home" | "assistant" | "documents" | "workflow" | "crewai";
 type FileKind = "PDF" | "DOCX" | "TXT";
 type SourceKind = FileKind | "IPYNB";
 type DocumentItem = {
@@ -69,6 +71,13 @@ const sampleDocuments: DocumentItem[] = [
   {
     id: "sample-agent",
     name: "Agentic_rag.ipynb",
+    size: "Sample source",
+    kind: "IPYNB",
+    status: "Sample",
+  },
+  {
+    id: "sample-crewai",
+    name: "CrewAI_Project.ipynb",
     size: "Sample source",
     kind: "IPYNB",
     status: "Sample",
@@ -131,6 +140,30 @@ const samplePassages: Passage[] = [
     kind: "IPYNB",
     sample: true,
     text: "The notebook demonstrates a Document Retriever, Calculator, and Wikipedia tool, then uses conversation memory to carry recent turns. These tool calls are examples only.",
+  },
+  {
+    id: "crewai-1",
+    title: "CrewAI sequential fraud-analysis workflow",
+    source: "CrewAI_Project.ipynb",
+    kind: "IPYNB",
+    sample: true,
+    text: "The notebook describes a sequential CrewAI process with Data Collector, Pattern Recognizer, and Fraud Reporter agents. Their planned tasks pass profiling, anomaly review, and reporting in order.",
+  },
+  {
+    id: "crewai-2",
+    title: "Data Collector CSV profile",
+    source: "CrewAI_Project.ipynb",
+    kind: "IPYNB",
+    sample: true,
+    text: "The Data Collector uses FileReadTool and pandas to read CSV batches of 500 rows and return row count, columns, data types, missing values, and five sample rows.",
+  },
+  {
+    id: "crewai-3",
+    title: "Fraud pattern review criteria",
+    source: "CrewAI_Project.ipynb",
+    kind: "IPYNB",
+    sample: true,
+    text: "The Pattern Recognizer is tasked with reviewing very high transaction amounts, TRANSFER and CASH_OUT activity, and balance inconsistencies. The Fraud Reporter is expected to organize findings and recommendations; no findings are included in this reference passage.",
   },
   {
     id: "ingest-1",
@@ -308,7 +341,7 @@ function demoAnswer(passages: ReturnType<typeof searchPassages>) {
 }
 
 export default function RagExperience() {
-  const [page, setPage] = useState<Page>("assistant");
+  const [page, setPage] = useState<Page>("home");
   const [query, setQuery] = useState(
     "How does RAG use retrieved documents to answer a question?"
   );
@@ -410,11 +443,11 @@ export default function RagExperience() {
   }
 
   return (
-    <div className="app-shell rag-shell">
+    <div className={`app-shell rag-shell ${page === "home" ? "is-home-screen" : ""}`}>
       <aside className="sidebar">
         <button
           className="brand"
-          onClick={() => setPage("assistant")}
+          onClick={() => setPage("home")}
           aria-label="Go to intent home"
         >
           <span className="brand-mark">
@@ -458,6 +491,13 @@ export default function RagExperience() {
             <Activity size={17} />
             <span>Workflow</span>
           </button>
+          <button
+            className={`nav-item ${page === "crewai" ? "active" : ""}`}
+            onClick={() => setPage("crewai")}
+          >
+            <Bot size={17} />
+            <span>CrewAI reference</span>
+          </button>
         </nav>
         <div className="sidebar-divider" />
         <div className="nav-label">YOUR LIBRARY</div>
@@ -497,7 +537,9 @@ export default function RagExperience() {
                 ? "RAG assistant"
                 : page === "documents"
                   ? "Documents"
-                  : "Workflow"}
+                  : page === "workflow"
+                    ? "Workflow"
+                    : "CrewAI reference"}
             </strong>
           </div>
           <div className="topbar-actions">
@@ -517,7 +559,19 @@ export default function RagExperience() {
           </div>
         </header>
 
-        <div className="content-wrap">
+        <div className={`content-wrap ${page === "home" ? "home-content-wrap" : ""}`}>
+          {page === "home" ? (
+            <AssistantHome
+              sampleCount={sampleDocuments.length}
+              onAsk={question => runSearch(question)}
+              onChat={() => setPage("assistant")}
+              onAgents={() => setPage("crewai")}
+              onLibrary={() => setPage("documents")}
+              onWorkflow={() => setPage("workflow")}
+              onUpload={() => inputRef.current?.click()}
+            />
+          ) : (
+            <>
           {page === "assistant" && (
             <>
               <div className="page-intro">
@@ -1090,6 +1144,7 @@ export default function RagExperience() {
               </div>
             </>
           )}
+          {page === "crewai" && <CrewAIView />}
           <footer className="page-footer">
             <span>
               INTENT <b>·</b> RAG DOCUMENT ASSISTANT
@@ -1098,6 +1153,8 @@ export default function RagExperience() {
               FRONTEND PREVIEW <i>·</i> NO LIVE MODEL OR TOOLS
             </span>
           </footer>
+            </>
+          )}
         </div>
       </main>
       {notice && page === "assistant" && (
